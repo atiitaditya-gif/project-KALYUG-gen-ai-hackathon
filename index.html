@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com">
+  <title>KALYUG - Live Air Quality</title>
+  <meta name="description" content="KALYUG shows live AQI, a 3D view of the air and a zone rating for regions around the world.">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <a class="skip" href="#detail">Skip to selected region</a>
+  <header>
+    <h1>KALYUG</h1>
+    <p>Live air quality for regions around the world</p>
+    <form id="search-form" role="search">
+      <label for="search">Add a region</label>
+      <input id="search" type="text" maxlength="60" autocomplete="off" placeholder="For example, Ranchi">
+      <button type="submit">Add region</button>
+      <button type="button" id="refresh">Refresh</button>
+    </form>
+    <p id="status" role="status" aria-live="polite">Loading live air quality...</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="regions-title" class="regions-wrap">
+      <h2 id="regions-title">Regions</h2>
+      <ul id="regions" class="regions"></ul>
+    </section>
+
+    <section id="detail" tabindex="-1" aria-labelledby="detail-name" class="detail">
+      <div class="headline">
+        <h2 id="detail-name">-</h2>
+        <p class="aqi"><span id="detail-aqi">-</span> <small>AQI</small></p>
+        <p id="detail-zone" class="zone">-</p>
+        <p id="detail-summary"></p>
+        <p id="detail-time" class="muted"></p>
+      </div>
+
+      <div id="scene" class="scene" role="img" aria-label="3D view of the air"></div>
+      <p id="scene-fallback" class="muted" hidden>3D view is not available on this device. The AQI and zone above still show the air quality.</p>
+
+      <div class="columns">
+        <div>
+          <h3>Pros of this air</h3>
+          <ul id="pros"></ul>
+        </div>
+        <div>
+          <h3>Cons of this air</h3>
+          <ul id="cons"></ul>
+        </div>
+      </div>
+
+      <h3>Pollutants right now</h3>
+      <ul id="pollutants" class="pollutants"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <h2>Zone guide</h2>
+    <ul class="legend">
+      <li><span style="--c:#2fbf71"></span>HEALTHY ZONE: AQI 0-50</li>
+      <li><span style="--c:#c9d83a"></span>GOOD ZONE: AQI 51-100</li>
+      <li><span style="--c:#f2a93b"></span>NORMAL ZONE: AQI 101-150</li>
+      <li><span style="--c:#e5603d"></span>BAD ZONE: AQI 151-200</li>
+      <li><span style="--c:#d9486a"></span>HELL ZONE: AQI 201 and above</li>
+    </ul>
+    <p class="muted">Data: Open-Meteo Air Quality API (US AQI scale). Zone names always appear in capital letters.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

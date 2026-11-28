@@ -1,0 +1,20 @@
+/** Default regions shown on the KALYUG dashboard. */
+export const REGIONS = Object.freeze([
+  { name: "PATNA", lat: 25.5941, lon: 85.1376 },
+  { name: "DELHI", lat: 28.6139, lon: 77.209 },
+  { name: "MUMBAI", lat: 19.076, lon: 72.8777 },
+  { name: "KOLKATA", lat: 22.5726, lon: 88.3639 },
+  { name: "CHENNAI", lat: 13.0827, lon: 80.2707 },
+  { name: "BENGALURU", lat: 12.9716, lon: 77.5946 },
+  { name: "HYDERABAD", lat: 17.385, lon: 78.4867 },
+  { name: "LUCKNOW", lat: 26.8467, lon: 80.9462 },
+  { name: "JAIPUR", lat: 26.9124, lon: 75.7873 },
+  { name: "LAHORE", lat: 31.5204, lon: 74.3587 },
+  { name: "DHAKA", lat: 23.8103, lon: 90.4125 },
+  { name: "DUBAI", lat: 25.2048, lon: 55.2708 },
+  { name: "LONDON", lat: 51.5072, lon: -0.1276 },
+  { name: "NEW YORK", lat: 40.7128, lon: -74.006 },
+  { name: "BEIJING", lat: 39.9042, lon: 116.4074 },
+  { name: "TOKYO", lat: 35.6762, lon: 139.6503 },
+  { name: "SYDNEY", lat: -33.8688, lon: 151.2093 },
+]);

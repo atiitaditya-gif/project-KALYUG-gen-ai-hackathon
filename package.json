@@ -1,0 +1,11 @@
+{
+  "name": "kalyug",
+  "version": "1.0.0",
+  "description": "KALYUG - live air quality, AQI zones and 3D air view for regions around the world",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
